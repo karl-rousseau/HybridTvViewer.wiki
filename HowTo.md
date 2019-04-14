@@ -18,20 +18,20 @@
 
 ## Installation (development mode)
 
-Under CHROME or OPERA browser, you can enter this URL:
+Under CHROME or OPERA or BRAVE or VIVALDI browser, you can enter this URL:
 ```
-chrome://extensions/
+chrome://extensions    opera://extensions    brave://extensions    vivaldi://extensions
 ```
 where you have a "developer mode" button which can provide a way to upload an extension.
-1. You have to download the source ZIP archive from GITHUB and extract it on your PC.
-2. Then you have to rename the manifest_chrome.json to manifest.json
+1. You have to download the [source ZIP archive](https://github.com/karl-rousseau/HybridTvViewer/releases) from GITHUB and extract it on your PC.
+2. Then you have to rename the `manifest_chrome.json` to `manifest.json`
 3. To upload this extension, you have a button option called **"Load unpacked"**.
 4. You need to select the main extension directory with the file dialog box.  
 
 
 ## Detection and usage
 
-In order to automatically activate the extension on an given web page, you need to follow
+In order to automatically activate the extension on a given web page, you need to follow
 standard implementation as seen for example on SAMSUNG iDTV devices that are looking for
 this HTTP header field:
 ```
