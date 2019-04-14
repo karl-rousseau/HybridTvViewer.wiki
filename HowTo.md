@@ -28,37 +28,6 @@ where you have a "developer mode" button which can provide a way to upload an ex
 3. To upload this extension, you have a button option called **"Load unpacked"**.
 4. You need to select the main extension directory with the file dialog box.  
 
-
-## Detection and usage
-
-In order to automatically activate the extension on a given web page, you need to follow
-standard implementation as seen for example on SAMSUNG iDTV devices that are looking for
-this HTTP header field:
-```
-Content-Type: application/vnd.hbbtv.xhtml+xml
-```
-This HTTP header response is coming from **the server side** where the page is hosted as you can see with such UNIX command:
-```
-curl -I http://www.arte.tv/redbutton/index.html
-... (HTTP headers)
-```
-
-You can also add a defined META tag inside your page:
-
-| Technology    | META tag |
-| ------------- |:----------------:|
-| *HbbTV*       | &lt;meta http-equiv="content-type" content="application/vnd.hbbtv.xhtml+xml; charset=UTF-8" /&gt; |
-| *CE-HTML*     | &lt;meta http-equiv="content-type" content="application/ce-html+xml; charset=UTF-8" /&gt; |
-
-and sometime with the addition of a given DOCTYPE:
-
-| Technology    | DOCTYPE tag |
-| ------------- |:------------------:|
-| *HbbTV*       | &lt;!DOCTYPE html PUBLIC "-//HbbTV//1.1.1//EN" "http://www.hbbtv.org/dtd/HbbTV-1.1.1.dtd" &gt; |
-| *BML*         | &lt;!DOCTYPE BML PUBLIC "+//ARIB STD-B24:1999//DTD BML Document//JA" "http://www.arib.or.jp/B24/DTD/BML_1_0.dtd" &gt; |
-
-In other cases, you can also manually click on the extension icon inside the browser's bar to show a popup then by clicking on a power icon button, you can force the page to be interpreted as an Hybrid iTV page. (this action is saved in local storage for further visits)
-
 ## Example handling HbbTV 2.0
 
 Here this skeleton example can be used to grab the colored remote control keys if for example, this code will be used as an invitation popup on a dedicated TV service.
@@ -108,3 +77,46 @@ window.onload = function() {
 it will unlock the colored keys management when receiving the first remote control user event.
 This is now part of HbbTV 2.0 specifications and it has been tested on some devices like
 an HiSense Smart TV or a Strong STB, both embedding Seraphic's browser.
+
+***
+
+## Detection and usage
+
+In order to automatically activate the extension on a given web page, you need to follow
+standard implementation as seen for example on SAMSUNG iDTV devices that are looking for
+this HTTP header field:
+```
+Content-Type: application/vnd.hbbtv.xhtml+xml
+```
+This HTTP header response is coming from **the server side** where the page is hosted as you can see with such UNIX command:
+```
+curl -I http://www.arte.tv/redbutton/index.html
+```
+```diff
+HTTP/1.1 200 OK
+Server: nginx
++Content-Type: application/vnd.hbbtv.xhtml+xml
+...
+```
+
+You can also add a defined META tag inside your page:
+
+| Technology    | META tag |
+| ------------- |:----------------:|
+| *HbbTV*       | &lt;meta http-equiv="content-type" content="application/vnd.hbbtv.xhtml+xml; charset=UTF-8" /&gt; |
+| *CE-HTML*     | &lt;meta http-equiv="content-type" content="application/ce-html+xml; charset=UTF-8" /&gt; |
+
+and sometime with the addition of a given DOCTYPE:
+
+| Technology    | DOCTYPE tag |
+| ------------- |:------------------:|
+| *HbbTV*       | &lt;!DOCTYPE html PUBLIC "-//HbbTV//1.1.1//EN" "http://www.hbbtv.org/dtd/HbbTV-1.1.1.dtd" &gt; |
+| *BML*         | &lt;!DOCTYPE BML PUBLIC "+//ARIB STD-B24:1999//DTD BML Document//JA" "http://www.arib.or.jp/B24/DTD/BML_1_0.dtd" &gt; |
+
+In other cases, you can also manually click on the extension icon inside the browser's bar to show a popup then by clicking on a power icon button, you can force the page to be interpreted as an Hybrid iTV page. (this action is saved in local storage for further visits)
+
+***
+
+## HybridTvViewer code architecture
+
+:construction: TODO (diagram)
