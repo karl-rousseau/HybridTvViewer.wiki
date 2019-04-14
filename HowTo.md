@@ -10,7 +10,7 @@
   * ~~Integration of [Dash.JS](https://github.com/Dash-Industry-Forum/dash.js) library handling Mpeg-DASH.~~
   * ~~Chrome V55+ can handle HEVC with HTML5 video tag but it need [to be recompiled](https://lexxai.blogspot.fr/2016/09/chromium-ubuntu-x265-hevc.html) with a proper FFmpeg~~
   * will have to investigate :mag:  [upipe](https://github.com/cmassiot/upipe/tree/master/examples/chrome/player_chrome) Chrome NaCl rendering plugin or VLC v3 Asm.js release
-- :satellite: **DVB-SI/PSI** tables (such as EIT & AIT) extraction inside MPEG-TS files, will be handle by an external application (using Asm.js or WebAssembly or NodeJS)
+- :satellite: **DVB-SI/PSI** tables (such as EIT & AIT) extraction inside MPEG-TS files, will be handle by [an external application](https://github.com/karl-rousseau/node-eit-ts-extractor) (using NodeJS or WebAssembly)
 - :scissors: ~~OIPF technology will not be fully implemented (only the HbbTV subset will be done)~~
 - **HbbTV V2.0** might be present (with an exposed WebSocket server) when V1.5 implementation will be done
   * for the meantime, look at [node-hbbtv](https://github.com/fraunhoferfokus/node-hbbtv) from the well-known Fraunhofer
@@ -22,10 +22,11 @@ Under CHROME or OPERA browser, you can enter this URL:
 ```
 chrome://extensions/
 ```
-where you have a "developer mode" button which can provide a way to upload a ZIP archive.
-1. First you have to rename the manifest_chrome.json to manifest.json
-2. You need to create a ZIP archive by compressing this manifest.json file with current project directories.  
-3. To upload this archive, you have a button option called "Load unpacked extension".
+where you have a "developer mode" button which can provide a way to upload an extension.
+1. You have to download the source ZIP archive from GITHUB and extract it on your PC.
+2. Then you have to rename the manifest_chrome.json to manifest.json
+3. To upload this extension, you have a button option called **"Load unpacked"**.
+4. You need to select the main extension directory with the file dialog box.  
 
 
 ## Detection and usage
@@ -57,3 +58,53 @@ and sometime with the addition of a given DOCTYPE:
 | *BML*         | &lt;!DOCTYPE BML PUBLIC "+//ARIB STD-B24:1999//DTD BML Document//JA" "http://www.arib.or.jp/B24/DTD/BML_1_0.dtd" &gt; |
 
 In other cases, you can also manually click on the extension icon inside the browser's bar to show a popup then by clicking on a power icon button, you can force the page to be interpreted as an Hybrid iTV page. (this action is saved in local storage for further visits)
+
+## Example handling HbbTV 2.0
+
+Here this skeleton example can be used to grab the colored remote control keys if for example, this code will be used as an invitation popup on a dedicated TV service.
+
+```html
+<!DOCTYPE html PUBLIC "-//HbbTV//1.1.1//EN" "http://www.hbbtv.org/dtd/HbbTV-1.1.1.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<title>My 1st HbbTV popup</title>
+<meta http-equiv="Content-Type" content="application/vnd.hbbtv.xhtml+xml; charset=UTF-8" />
+<meta http-equiv="pragma" content="no-cache" />
+<style>* { margin:0; padding:0; background-repeat:no-repeat; font-family:"Tiresias Screenfont",sans-serif; }
+#broadcast { position:absolute; top:0; left:0; width:1280px; height:720px; }
+#title { position:absolute; top:134px; left:820px; width:200px; height:99px; font-size:32px; color:blue; background-color:white; }</style>
+<script type="text/javascript">
+//<![CDATA[
+window.onload = function() {
+  var app = document.getElementById('oipfAppMan');
+  if (app && app.getOwnerApplication) app = app.getOwnerApplication(document);
+  if (app && app.show) app.show(); // needed to show the HbbTV app on screen
+  if (app && app.activate) app.activate();
+  if (app && app.privateData) app.privateData.keyset.setValue(0x11f);
+
+  window.addEventListener('keydown', function() { // needed for HbbTV 2.0+
+    if (!this._done && navigator.userAgent.test(/HbbTV\/1\.([3-9])\.1/g)) {
+      this._done=true;
+      app.privateData.keyset.setValue(0x11f);
+      console.log('HbbTV2 special colored keys activated');
+    }
+  }.bind(this), false);
+  window.focus();
+
+  // Here is you app code ...
+  document.getElementById('title').textContent = 'Press OK to launch the game ...';
+};
+//]]>
+</script>
+</head><body>
+<object id="broadcast" type="video/broadcast"></object>
+<object id="oipfAppMan" type="application/oipfApplicationManager" style="width:0; height:0;"></object>
+<object id="oipfConfig" type="application/oipfConfiguration" style="width:0; height:0;"></object>
+
+<div id="title"></div>
+</body></html>
+```
+
+> Here the addEventListener is checking if the device is compliant HbbTV 2.0+ and if so,
+it will unlock the colored keys management when receiving the first remote control user event.
+This is now part of HbbTV 2.0 specifications and it has been tested on some devices like
+an HiSense Smart TV or a Strong STB, both embedding Seraphic's browser.
