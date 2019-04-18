@@ -51,7 +51,7 @@ window.onload = function() {
   if (app && app.privateData) app.privateData.keyset.setValue(0x11f);
 
   window.addEventListener('keydown', function() { // needed for HbbTV 2.0+
-    if (!this._done && navigator.userAgent.test(/HbbTV\/1\.([3-9])\.1/g)) {
+    if (!this._done && /HbbTV\/1\.([3-9])\.1/.test(navigator.userAgent)) {
       this._done=true;
       app.privateData.keyset.setValue(0x11f);
       console.log('HbbTV2 special colored keys activated');
