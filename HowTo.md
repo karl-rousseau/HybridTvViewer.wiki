@@ -1,34 +1,10 @@
-## Status
-
-- [x] ~~removing CHROME warning popups for various undefined mime-types~~
-- [x] ~~currently only as a prototype stage but the proof of concept has been validated and many features have been put in the options page~~.
-- :skull: ~~SUN MHP technology has been put aside as it will need to have a JVM installed with its associated plugin
-  (a mess to install and moreover this technology is now replaced by the brand new one called HbbTV)
-  I know [GINGA](https://en.wikipedia.org/wiki/Ginga_(middleware) is MHP based and still present in South America but for how long ...~~
-- [x] A dedicated tab is added in the [Web Inspector](https://developer.chrome.com/devtools) for user debugging purpose
-- :vhs: **MP4 Transport Stream** video (without DRM) is supported using an external library:
-  * ~~Integration of [Dash.JS](https://github.com/Dash-Industry-Forum/dash.js) library handling Mpeg-DASH.~~
-  * ~~Chrome V55+ can handle HEVC with HTML5 video tag but it need [to be recompiled](https://lexxai.blogspot.fr/2016/09/chromium-ubuntu-x265-hevc.html) with a proper FFmpeg~~
-  * will have to investigate :mag:  [upipe](https://github.com/cmassiot/upipe/tree/master/examples/chrome/player_chrome) Chrome NaCl rendering plugin or VLC v3 Asm.js release
-- :satellite: **DVB-SI/PSI** tables (such as EIT & AIT) extraction inside MPEG-TS files, will be handle by [an external application](https://github.com/karl-rousseau/node-eit-ts-extractor) (using NodeJS or WebAssembly)
-- :scissors: ~~OIPF technology will not be fully implemented (only the HbbTV subset will be done)~~
-- **HbbTV V2.0** might be present (with an exposed WebSocket server) when V1.5 implementation will be done
-  * for the meantime, look at [node-hbbtv](https://github.com/fraunhoferfokus/node-hbbtv) from the well-known Fraunhofer
-- [ ] CI+ HbbTV implementation is hereby emulated with a default code (can be customized)
-
-## Tracks (to investigate)
-
-| Browser: | Mozilla Firefox | Google Chrome | Apple Safari |
-| -------- | --------------- | ------------- | ------------ |
-| App support: | ☑️ WebAssembly<br>+ UDP sockets? | ❌ App (only ChromeOS)<br>+ modulator with [WebUSB](https://github.com/WICG/webusb)? | ☑️ [native App extension](https://developer.apple.com/documentation/safariservices/safari_app_extensions)<br>(limited features) |
-
 ## Installation (development mode)
 
-Under CHROME or OPERA or BRAVE or VIVALDI browser, you can enter this URL:
+Under **CHROME or OPERA or BRAVE or VIVALDI** browser, you can enter this URL:
 ```
 chrome://extensions    opera://extensions    brave://extensions    vivaldi://extensions
 ```
-where you have a "developer mode" button which can provide a way to upload an extension.
+where you have a **"developer mode" button** which can provide a way to load an extension.
 1. You have to download the [source ZIP archive](https://github.com/karl-rousseau/HybridTvViewer/releases) from GITHUB and extract it on your PC.
 2. Then you have to rename the `manifest_chrome.json` to `manifest.json`
 3. To upload this extension, you have a button option called **"Load unpacked"**.
@@ -122,6 +98,30 @@ and sometime with the addition of a given DOCTYPE:
 In other cases, you can also manually click on the extension icon inside the browser's bar to show a popup then by clicking on a power icon button, you can force the page to be interpreted as an Hybrid iTV page. (this action is saved in local storage for further visits)
 
 ***
+
+## Status
+
+- [x] ~~removing CHROME warning popups for various undefined mime-types~~
+- [x] ~~currently only as a prototype stage but the proof of concept has been validated and many features have been put in the options page~~.
+- :skull: ~~SUN MHP technology has been put aside as it will need to have a JVM installed with its associated plugin
+  (a mess to install and moreover this technology is now replaced by the brand new one called HbbTV)
+  I know [GINGA](https://en.wikipedia.org/wiki/Ginga_(middleware) is MHP based and still present in South America but for how long ...~~
+- [x] A dedicated tab is added in the [Web Inspector](https://developer.chrome.com/devtools) for user debugging purpose
+- :vhs: **MP4 Transport Stream** video (without DRM) is supported using an external library:
+  * ~~Integration of [Dash.JS](https://github.com/Dash-Industry-Forum/dash.js) library handling Mpeg-DASH.~~
+  * ~~Chrome V55+ can handle HEVC with HTML5 video tag but it need [to be recompiled](https://lexxai.blogspot.fr/2016/09/chromium-ubuntu-x265-hevc.html) with a proper FFmpeg~~
+  * will have to investigate :mag:  [upipe](https://github.com/cmassiot/upipe/tree/master/examples/chrome/player_chrome) Chrome NaCl rendering plugin or VLC v3 Asm.js release
+- :satellite: **DVB-SI/PSI** tables (such as EIT & AIT) extraction inside MPEG-TS files, will be handle by [an external application](https://github.com/karl-rousseau/node-eit-ts-extractor) (using NodeJS or WebAssembly)
+- :scissors: ~~OIPF technology will not be fully implemented (only the HbbTV subset will be done)~~
+- **HbbTV V2.0** might be present (with an exposed WebSocket server) when V1.5 implementation will be done
+  * for the meantime, look at [node-hbbtv](https://github.com/fraunhoferfokus/node-hbbtv) from the well-known Fraunhofer
+- [ ] CI+ HbbTV implementation is hereby emulated with a default code (can be customized)
+
+## Tracks (to investigate)
+
+| Browser: | Mozilla Firefox | Google Chrome | Apple Safari |
+| -------- | --------------- | ------------- | ------------ |
+| App support: | ☑️ WebAssembly<br>+ UDP sockets? | ❌ App (only ChromeOS)<br>+ modulator with [WebUSB](https://github.com/WICG/webusb)? | ☑️ [native App extension](https://developer.apple.com/documentation/safariservices/safari_app_extensions)<br>(limited features) |
 
 ## Opencaster stream information signalling
 
