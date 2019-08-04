@@ -16,6 +16,12 @@
   * for the meantime, look at [node-hbbtv](https://github.com/fraunhoferfokus/node-hbbtv) from the well-known Fraunhofer
 - [ ] CI+ HbbTV implementation is hereby emulated with a default code (can be customized)
 
+  * Here is a list of future tracks to investigate:
+
+| Browser: | Mozilla Firefox (V57+) | Google Chrome | Apple Safari |
+| -------- | -------- | ------ | ------ |
+| App support: | ☑️ WebAssembly<br>+ UDP sockets ? | ❌ NaCl or App (only ChromeOS)<br>+ modulator with [WebUSB](https://github.com/WICG/webusb) ? | ☑️ only [native App extension](https://developer.apple.com/documentation/safariservices/safari_app_extensions)<br>(limited features) |
+
 ## Installation (development mode)
 
 Under CHROME or OPERA or BRAVE or VIVALDI browser, you can enter this URL:
