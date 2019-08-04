@@ -20,7 +20,7 @@
 
 | Browser: | Mozilla Firefox (V57+) | Google Chrome | Apple Safari |
 | -------- | -------- | ------ | ------ |
-| App support: | ☑️ WebAssembly<br>+ UDP sockets ? | ❌ NaCl or App (only ChromeOS)<br>+ modulator with [WebUSB](https://github.com/WICG/webusb) ? | ☑️ only [native App extension](https://developer.apple.com/documentation/safariservices/safari_app_extensions)<br>(limited features) |
+| App support: | ☑️ WebAssembly<br>+ UDP sockets ? | ❌ App (only ChromeOS)<br>+ modulator with [WebUSB](https://github.com/WICG/webusb) ? | ☑️ [native App extension](https://developer.apple.com/documentation/safariservices/safari_app_extensions)<br>(limited features) |
 
 ## Installation (development mode)
 
