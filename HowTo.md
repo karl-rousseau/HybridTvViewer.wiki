@@ -117,6 +117,24 @@ In other cases, you can also manually click on the extension icon inside the bro
 
 ***
 
+## Opencaster stream information signalling
+
+  * Inside the PMT (Program Map Table) described in ISO/IEC 13818-1, you have some descriptors to fill with proper stream type values:
+
+| OpenCaster field name (in PMT) | Value | Description |
+| ------------------------------ | ----- | ----------- |
+| stream_type | 0x04 | audio type for MPEG-2 |
+| stream_type | 0x11 | audio type for MPEG-4 (HE-)AAC |
+| stream_type | 0x0f | audio type for DTS® |
+| stream_type | 0x86 | audio type for DOLBY AC-3 |
+| stream_type | 0x87 | audio type for DOLBY E-AC-3 |
+| stream_type | 0x06 | audio type for DOLBY AC-4 (PES private data) |
+| stream_type | 0x02 | video type for MPEG-2 |
+| stream_type | 0x1b | video type for MPEG-4 AVC / H.264 |
+| stream_type | 0x24 | video type for H.265 / HEVC |
+
+***
+
 ## HybridTvViewer code architecture
 
 :construction: TODO (diagram)
