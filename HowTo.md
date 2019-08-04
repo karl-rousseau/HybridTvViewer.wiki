@@ -16,7 +16,7 @@
   * for the meantime, look at [node-hbbtv](https://github.com/fraunhoferfokus/node-hbbtv) from the well-known Fraunhofer
 - [ ] CI+ HbbTV implementation is hereby emulated with a default code (can be customized)
 
-  * Here is a list of future tracks to investigate:
+## Tracks (to investigate)
 
 | Browser: | Mozilla Firefox (V57+) | Google Chrome | Apple Safari |
 | -------- | -------- | ------ | ------ |
