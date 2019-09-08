@@ -20,7 +20,7 @@ Here this skeleton example can be used to grab the colored remote control keys i
 <title>My 1st HbbTV popup</title>
 <meta http-equiv="Content-Type" content="application/vnd.hbbtv.xhtml+xml; charset=UTF-8" />
 <meta http-equiv="pragma" content="no-cache" />
-<style>* { margin:0; padding:0; background-repeat:no-repeat; font-family:"Tiresias Screenfont",sans-serif; }
+<style>* { margin:0; padding:0; background-repeat:no-repeat; font-family:Tiresias,sans-serif; }
 #broadcast { position:absolute; top:0; left:0; width:1280px; height:720px; }
 #title { position:absolute; top:134px; left:820px; width:200px; height:99px; font-size:32px; color:blue; background-color:white; }</style>
 <script type="text/javascript">
@@ -39,7 +39,6 @@ window.onload = function() {
       console.log('HbbTV2 special colored keys activated');
     }
   }.bind(this), false);
-  window.focus();
 
   // Here is you app code ...
   document.getElementById('title').textContent = 'Press OK to launch the game ...';
@@ -117,11 +116,21 @@ In other cases, you can also manually click on the extension icon inside the bro
   * for the meantime, look at [node-hbbtv](https://github.com/fraunhoferfokus/node-hbbtv) from the well-known Fraunhofer
 - [ ] CI+ HbbTV implementation is hereby emulated with a default code (can be customized)
 
+## Browsers codecs
+
+| Browser: | Mozilla Firefox | Google Chrome | Apple Safari | Android Chrome |
+| -------- | -------- | ------ | ------ | ------ |
+| Codec [H.264](https://caniuse.com/#feat=mpeg4): | ✅ embedded plugin by Cisco | ✅ present | ✅ present | ✅ present |
+| Codec [H.265](https://caniuse.com/#feat=hevc): | ❌ no free license | ✅ [here](https://github.com/henrypp/chromium/releases) (win10) | ✅ in MacOS 10.13+ | ☑️ device-dependent |
+
+
 ## Tracks (to investigate)
 
 | Browser: | Mozilla Firefox | Google Chrome | Apple Safari |
 | -------- | --------------- | ------------- | ------------ |
 | App support: | ☑️ WebAssembly<br>+ UDP sockets? | ❌ App (only ChromeOS)<br>+ modulator with [WebUSB](https://github.com/WICG/webusb)? | ☑️ [native App extension](https://developer.apple.com/documentation/safariservices/safari_app_extensions)<br>(limited features) |
+
+ps: it might also be possible to convert on PC the [ENIGMA2](https://wiki.openpli.org/HbbTV) light browser or the future embedded one called [Coyote](https://www.coyotebrowser.com/faq/).
 
 ## Opencaster stream information signalling
 
